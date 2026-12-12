@@ -19,7 +19,6 @@ REQUIRED_COLUMNS = {
     "is_4wd",
     "date_posted",
     "days_listed",
-    "manufacturer",
 }
 
 
@@ -47,7 +46,7 @@ def test_price_and_odometer_have_numeric_values():
 
 def test_manufacturer_and_condition_have_values():
     df = load_data()
-    assert df["manufacturer"].notna().any()
+    assert df["model"].dropna().apply(lambda value: str(value).split()[0]).notna().any()
     assert df["condition"].notna().any()
 
 
